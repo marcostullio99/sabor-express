@@ -31,13 +31,8 @@ def finalizar_app():
 
 
 def voltar_ao_menu_principal():
-    ''' Solicita uma tecla para voltar ao menu principal
-
-    Outputs:
-    - Retorna ao menu principal
-    '''
+    ''' Solicita uma tecla antes de voltar ao menu principal '''
     input('\nDigite uma tecla para voltar ao menu principal ')
-    main()
 
 
 def opcao_invalida():
@@ -128,34 +123,37 @@ def alternar_estado_restaurante():
 
 
 def escolher_opcao():
-    ''' Solicita e executa a opção escolhida pelo usuário
-
-    Outputs:
-    - Executa a opção escolhida pelo usuário
-    '''
+    ''' Executa a opção escolhida e indica se o menu deve continuar '''
+    entrada = input('Escolha uma opção: ')
     try:
-        opcao_escolhida = int(input('Escolha uma opção: '))
-
-        if opcao_escolhida == 1:
-            cadastrar_novo_restaurante()
-        elif opcao_escolhida == 2:
-            listar_restaurantes()
-        elif opcao_escolhida == 3:
-            alternar_estado_restaurante()
-        elif opcao_escolhida == 4:
-            finalizar_app()
-        else:
-            opcao_invalida()
-    except:
+        opcao_escolhida = int(entrada)
+    except ValueError:
         opcao_invalida()
+        return True
+
+    if opcao_escolhida == 1:
+        cadastrar_novo_restaurante()
+    elif opcao_escolhida == 2:
+        listar_restaurantes()
+    elif opcao_escolhida == 3:
+        alternar_estado_restaurante()
+    elif opcao_escolhida == 4:
+        finalizar_app()
+        return False
+    else:
+        opcao_invalida()
+
+    return True
 
 
 def main():
     ''' Função principal que inicia o programa '''
-    os.system('cls')
-    exibir_nome_do_programa()
-    exibir_opcoes()
-    escolher_opcao()
+    while True:
+        os.system('cls')
+        exibir_nome_do_programa()
+        exibir_opcoes()
+        if not escolher_opcao():
+            return
 
 
 if __name__ == '__main__':
