@@ -146,7 +146,7 @@ def escolher_opcao():
             finalizar_app()
         else:
             opcao_invalida()
-    except:
+    except ValueError:
         opcao_invalida()
 
 
