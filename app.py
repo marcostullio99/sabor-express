@@ -8,12 +8,12 @@ restaurantes = [{'nome': 'Praça', 'categoria': 'Japonesa', 'ativo': False},
 def exibir_nome_do_programa():
     ''' Exibe o nome estilizado do programa na tela '''
     print("""
-░██████╗░█████╗░██████╗░░█████╗░██████╗░  ███████╗██╗░░██╗██████╗░██████╗░███████╗░██████╗░██████╗
-██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔══██╗  ██╔════╝╚██╗██╔╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔════╝
-╚█████╗░███████║██████╦╝██║░░██║██████╔╝  █████╗░░░╚███╔╝░██████╔╝██████╔╝█████╗░░╚█████╗░╚█████╗░
-░╚═══██╗██╔══██║██╔══██╗██║░░██║██╔══██╗  ██╔══╝░░░██╔██╗░██╔═══╝░██╔══██╗██╔══╝░░░╚═══██╗░╚═══██╗
-██████╔╝██║░░██║██████╦╝╚█████╔╝██║░░██║  ███████╗██╔╝╚██╗██║░░░░░██║░░██║███████╗██████╔╝██████╔╝
-╚═════╝░╚═╝░░╚═╝╚═════╝░░╚════╝░╚═╝░░╚═╝  ╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚═════╝░╚═════╝░
+░██████╗░█████╗░██████╗░░█████╗░██████╗░ ███████╗██╗░░██╗██████╗░██████╗░███████╗░██████╗░██████╗
+██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔══██╗ ██╔════╝╚██╗██╔╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔════╝
+╚█████╗░███████║██████╦╝██║░░██║██████╔╝ █████╗░░░╚███╔╝░██████╔╝██████╔╝█████╗░░╚█████╗░╚█████╗░
+░╚═══██╗██╔══██║██╔══██╗██║░░██║██╔══██╗ ██╔══╝░░░██╔██╗░██╔═══╝░██╔══██╗██╔══╝░░░╚═══██╗░╚═══██╗
+██████╔╝██║░░██║██████╦╝╚█████╔╝██║░░██║ ███████╗██╔╝╚██╗██║░░░░░██║░░██║███████╗██████╔╝██████╔╝
+╚═════╝░╚═╝░░╚═╝╚═════╝░░╚════╝░╚═╝░░╚═╝ ╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚═════╝░╚═════╝░
 """)
 
 
@@ -31,13 +31,12 @@ def finalizar_app():
 
 
 def voltar_ao_menu_principal():
-    ''' Solicita uma tecla para voltar ao menu principal
+    ''' Solicita uma tecla para o usuário confirmar e voltar ao menu principal
 
-    Outputs:
-    - Retorna ao menu principal
+    O retorno ao menu em si é feito pelo laço while de main(); esta função
+    só pausa a execução até o usuário apertar uma tecla.
     '''
     input('\nDigite uma tecla para voltar ao menu principal ')
-    main()
 
 
 def opcao_invalida():
@@ -132,6 +131,8 @@ def escolher_opcao():
 
     Outputs:
     - Executa a opção escolhida pelo usuário
+    - Retorna True quando o usuário escolhe sair do programa, para o laço
+      principal em main() saber quando parar
     '''
     try:
         opcao_escolhida = int(input('Escolha uma opção: '))
@@ -144,18 +145,29 @@ def escolher_opcao():
             alternar_estado_restaurante()
         elif opcao_escolhida == 4:
             finalizar_app()
+            return True
         else:
             opcao_invalida()
     except ValueError:
         opcao_invalida()
 
+    return False
+
 
 def main():
-    ''' Função principal que inicia o programa '''
-    os.system('cls')
-    exibir_nome_do_programa()
-    exibir_opcoes()
-    escolher_opcao()
+    ''' Função principal que inicia o programa
+
+    Antes rodava via recursão (cada opção do menu chamava main() de novo ao
+    final, o que no pior caso de uso prolongado poderia esbarrar no limite
+    de recursão do Python); agora usa um laço while, que sai quando
+    escolher_opcao() sinaliza que o usuário escolheu a opção "Sair".
+    '''
+    sair = False
+    while not sair:
+        os.system('cls')
+        exibir_nome_do_programa()
+        exibir_opcoes()
+        sair = escolher_opcao()
 
 
 if __name__ == '__main__':
