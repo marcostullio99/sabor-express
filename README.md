@@ -32,7 +32,5 @@ python app.py
 ## Próximas melhorias
 
 - [ ] Limpar a tela também no Linux/Mac (hoje usa só `cls`, do Windows)
-- [ ] Tratar apenas `ValueError` no `except`
-- [ ] Trocar a recursão do menu por um laço `while`
 - [ ] Salvar os restaurantes em banco de dados SQLite
 - [ ] Separar o código em módulos e adicionar testes automatizados
