@@ -6,6 +6,18 @@ restaurantes isolada em restaurante.py.
 """
 
 import os
+import sys
+
+
+def limpar_tela():
+    ''' Limpa a tela quando a saída é um terminal compatível '''
+    if not sys.stdout.isatty():
+        return
+
+    if os.name == 'nt':
+        os.system('cls')
+    elif os.environ.get('TERM', '') not in ('', 'dumb'):
+        os.system('clear')
 
 
 def exibir_nome_do_programa():
@@ -34,7 +46,7 @@ def exibir_subtitulo(texto):
     Inputs:
     - texto: str - O texto do subtítulo
     '''
-    os.system('cls')
+    limpar_tela()
     linha = '*' * len(texto)
     print(linha)
     print(texto)

@@ -1,5 +1,3 @@
-import os
-
 from menu import (
     exibir_nome_do_programa,
     exibir_opcoes,
@@ -7,6 +5,7 @@ from menu import (
     voltar_ao_menu_principal,
     opcao_invalida,
     finalizar_app,
+    limpar_tela,
 )
 from restaurante import (
     cadastrar_novo_restaurante,
@@ -108,7 +107,7 @@ def main():
     '''
     sair = False
     while not sair:
-        os.system('cls')
+        limpar_tela()
         exibir_nome_do_programa()
         exibir_opcoes()
         sair = escolher_opcao()

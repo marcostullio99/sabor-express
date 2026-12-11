@@ -20,6 +20,8 @@ cd sabor-express
 python app.py
 ```
 
+Para rodar os testes de terminal, execute `python -m unittest discover -s tests`.
+
 ## Conceitos praticados
 
 - Funções e docstrings
@@ -32,6 +34,5 @@ python app.py
 
 ## Próximas melhorias
 
-- [ ] Limpar a tela também no Linux/Mac (hoje usa só `cls`, do Windows)
 - [ ] Salvar os restaurantes em banco de dados SQLite
 - [ ] Adicionar testes automatizados cobrindo as funções já extraídas para restaurante.py
