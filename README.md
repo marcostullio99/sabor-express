@@ -32,6 +32,5 @@ python app.py
 
 ## Próximas melhorias
 
-- [ ] Limpar a tela também no Linux/Mac (hoje usa só `cls`, do Windows)
 - [ ] Salvar os restaurantes em banco de dados SQLite
 - [ ] Adicionar testes automatizados cobrindo as funções já extraídas para restaurante.py
