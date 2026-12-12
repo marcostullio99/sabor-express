@@ -1,9 +1,8 @@
-import os
-
 from menu import (
     exibir_nome_do_programa,
     exibir_opcoes,
     exibir_subtitulo,
+    limpar_tela,
     voltar_ao_menu_principal,
     opcao_invalida,
     finalizar_app,
@@ -13,7 +12,6 @@ from restaurante import (
     listar_restaurantes,
     alternar_estado_restaurante,
 )
-
 
 def cadastrar_restaurante_interativo():
     ''' Pede os dados de um novo restaurante ao usuário e o cadastra
@@ -30,7 +28,6 @@ def cadastrar_restaurante_interativo():
 
     voltar_ao_menu_principal()
 
-
 def listar_restaurantes_interativo():
     ''' Exibe a lista de restaurantes na tela
 
@@ -45,7 +42,6 @@ def listar_restaurantes_interativo():
         print(linha)
 
     voltar_ao_menu_principal()
-
 
 def alternar_estado_restaurante_interativo():
     ''' Pede o nome de um restaurante e alterna seu estado ativo/desativado
@@ -68,7 +64,6 @@ def alternar_estado_restaurante_interativo():
         print('O restaurante não foi encontrado')
 
     voltar_ao_menu_principal()
-
 
 def escolher_opcao():
     ''' Solicita e executa a opção escolhida pelo usuário
@@ -97,7 +92,6 @@ def escolher_opcao():
 
     return False
 
-
 def main():
     ''' Função principal que inicia o programa
 
@@ -108,11 +102,10 @@ def main():
     '''
     sair = False
     while not sair:
-        os.system('cls')
+        limpar_tela()
         exibir_nome_do_programa()
         exibir_opcoes()
         sair = escolher_opcao()
-
 
 if __name__ == '__main__':
     main()
