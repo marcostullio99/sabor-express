@@ -8,6 +8,16 @@ restaurantes isolada em restaurante.py.
 import os
 
 
+def limpar_tela():
+    ''' Limpa o terminal, de forma multiplataforma
+
+    Usa 'cls' no Windows e 'clear' no Linux/Mac (antes funcionava
+    so no Windows, via os.system('cls') direto nos dois pontos onde
+    a tela era limpa).
+    '''
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+
 def exibir_nome_do_programa():
     ''' Exibe o nome estilizado do programa na tela '''
     print("""
@@ -34,7 +44,7 @@ def exibir_subtitulo(texto):
     Inputs:
     - texto: str - O texto do subtítulo
     '''
-    os.system('cls')
+    limpar_tela()
     linha = '*' * len(texto)
     print(linha)
     print(texto)
