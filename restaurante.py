@@ -5,11 +5,37 @@ restaurantes) independente da camada de menu/entrada do usuário, e mais
 fácil de testar isoladamente (ver backlog: testes automatizados).
 """
 
+TAMANHO_MAXIMO_NOME = 40
+TAMANHO_MAXIMO_CATEGORIA = 40
+
 restaurantes = [
     {'nome': 'Praça', 'categoria': 'Japonesa', 'ativo': False},
     {'nome': 'Pizza Suprema', 'categoria': 'Pizza', 'ativo': True},
     {'nome': 'Cantina', 'categoria': 'Italiano', 'ativo': False},
 ]
+
+
+def dados_do_restaurante_sao_validos(nome_do_restaurante, categoria):
+    ''' Confere se nome e categoria sao validos para cadastro
+
+    Inputs:
+    - nome_do_restaurante: str - Nome do restaurante
+    - categoria: str - Categoria do restaurante
+
+    Outputs:
+    - Retorna True se nome e categoria, sem espacos nas pontas, nao forem
+    vazios e nao ultrapassarem o tamanho maximo permitido
+    (TAMANHO_MAXIMO_NOME / TAMANHO_MAXIMO_CATEGORIA); False caso contrario
+    '''
+    nome = nome_do_restaurante.strip()
+    categoria_limpa = categoria.strip()
+
+    if not nome or not categoria_limpa:
+        return False
+    if len(nome) > TAMANHO_MAXIMO_NOME or len(categoria_limpa) > TAMANHO_MAXIMO_CATEGORIA:
+        return False
+
+    return True
 
 
 def cadastrar_novo_restaurante(nome_do_restaurante, categoria):
@@ -22,7 +48,11 @@ def cadastrar_novo_restaurante(nome_do_restaurante, categoria):
     Outputs:
     - Adiciona um novo restaurante à lista de restaurantes
     '''
-    dados_do_restaurante = {'nome': nome_do_restaurante, 'categoria': categoria, 'ativo': False}
+    dados_do_restaurante = {
+        'nome': nome_do_restaurante.strip(),
+        'categoria': categoria.strip(),
+        'ativo': False,
+    }
     restaurantes.append(dados_do_restaurante)
 
 
@@ -50,8 +80,8 @@ def alternar_estado_restaurante(nome_restaurante):
 
     Outputs:
     - Retorna uma tupla (encontrado, ativo):
-      - encontrado: bool - se o restaurante foi encontrado na lista
-      - ativo: bool - o novo estado do restaurante (irrelevante se não encontrado)
+    - encontrado: bool - se o restaurante foi encontrado na lista
+    - ativo: bool - o novo estado do restaurante (irrelevante se não encontrado)
     '''
     for restaurante in restaurantes:
         if nome_restaurante == restaurante['nome']:
