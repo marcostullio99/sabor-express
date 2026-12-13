@@ -11,22 +11,37 @@ from restaurante import (
     cadastrar_novo_restaurante,
     listar_restaurantes,
     alternar_estado_restaurante,
+    dados_do_restaurante_sao_validos,
+    TAMANHO_MAXIMO_NOME,
 )
+
 
 def cadastrar_restaurante_interativo():
     ''' Pede os dados de um novo restaurante ao usuário e o cadastra
+
+    Pede os dados novamente enquanto nome ou categoria estiverem vazios ou
+    ultrapassarem o tamanho máximo permitido, em vez de cadastrar um
+    restaurante com dado inválido.
 
     Outputs:
     - Adiciona um novo restaurante à lista de restaurantes
     - Volta ao menu principal
     '''
     exibir_subtitulo('Cadastro de novos restaurantes')
+
     nome_do_restaurante = input('Digite o nome do restaurante que deseja cadastrar: ')
     categoria = input(f'Digite o nome da categoria do restaurante {nome_do_restaurante}: ')
+
+    while not dados_do_restaurante_sao_validos(nome_do_restaurante, categoria):
+        print(f'\nNome e categoria não podem ser vazios e devem ter no máximo {TAMANHO_MAXIMO_NOME} caracteres. Tente novamente.\n')
+        nome_do_restaurante = input('Digite o nome do restaurante que deseja cadastrar: ')
+        categoria = input(f'Digite o nome da categoria do restaurante {nome_do_restaurante}: ')
+
     cadastrar_novo_restaurante(nome_do_restaurante, categoria)
     print(f'O restaurante {nome_do_restaurante} foi cadastrado com sucesso!')
 
     voltar_ao_menu_principal()
+
 
 def listar_restaurantes_interativo():
     ''' Exibe a lista de restaurantes na tela
@@ -42,6 +57,7 @@ def listar_restaurantes_interativo():
         print(linha)
 
     voltar_ao_menu_principal()
+
 
 def alternar_estado_restaurante_interativo():
     ''' Pede o nome de um restaurante e alterna seu estado ativo/desativado
@@ -65,13 +81,14 @@ def alternar_estado_restaurante_interativo():
 
     voltar_ao_menu_principal()
 
+
 def escolher_opcao():
     ''' Solicita e executa a opção escolhida pelo usuário
 
     Outputs:
     - Executa a opção escolhida pelo usuário
     - Retorna True quando o usuário escolhe sair do programa, para o laço
-      principal em main() saber quando parar
+    principal em main() saber quando parar
     '''
     try:
         opcao_escolhida = int(input('Escolha uma opção: '))
@@ -92,6 +109,7 @@ def escolher_opcao():
 
     return False
 
+
 def main():
     ''' Função principal que inicia o programa
 
@@ -106,6 +124,7 @@ def main():
         exibir_nome_do_programa()
         exibir_opcoes()
         sair = escolher_opcao()
+
 
 if __name__ == '__main__':
     main()
