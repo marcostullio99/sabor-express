@@ -6,16 +6,18 @@ restaurantes isolada em restaurante.py.
 """
 
 import os
+import sys
 
 
 def limpar_tela():
-    ''' Limpa o terminal, de forma multiplataforma
+    ''' Limpa a tela quando a saída é um terminal compatível '''
+    if not sys.stdout.isatty():
+        return
 
-    Usa 'cls' no Windows e 'clear' no Linux/Mac (antes funcionava
-    so no Windows, via os.system('cls') direto nos dois pontos onde
-    a tela era limpa).
-    '''
-    os.system('cls' if os.name == 'nt' else 'clear')
+    if os.name == 'nt':
+        os.system('cls')
+    elif os.environ.get('TERM', '') not in ('', 'dumb'):
+        os.system('clear')
 
 
 def exibir_nome_do_programa():

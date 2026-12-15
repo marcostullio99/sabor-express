@@ -90,21 +90,23 @@ def escolher_opcao():
     - Retorna True quando o usuário escolhe sair do programa, para o laço
     principal em main() saber quando parar
     '''
+    entrada = input('Escolha uma opção: ')
     try:
-        opcao_escolhida = int(input('Escolha uma opção: '))
-
-        if opcao_escolhida == 1:
-            cadastrar_restaurante_interativo()
-        elif opcao_escolhida == 2:
-            listar_restaurantes_interativo()
-        elif opcao_escolhida == 3:
-            alternar_estado_restaurante_interativo()
-        elif opcao_escolhida == 4:
-            finalizar_app()
-            return True
-        else:
-            opcao_invalida()
+        opcao_escolhida = int(entrada)
     except ValueError:
+        opcao_invalida()
+        return False
+
+    if opcao_escolhida == 1:
+        cadastrar_restaurante_interativo()
+    elif opcao_escolhida == 2:
+        listar_restaurantes_interativo()
+    elif opcao_escolhida == 3:
+        alternar_estado_restaurante_interativo()
+    elif opcao_escolhida == 4:
+        finalizar_app()
+        return True
+    else:
         opcao_invalida()
 
     return False
